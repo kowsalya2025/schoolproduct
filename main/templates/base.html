@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Supplyhive{% endblock %}</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .navbar-custom {
+      background: #e5c3c3;
+      border-bottom: 1px solid #ddd;
+      padding: 20px;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #000 !important;
+    }
+    .nav-link {
+      color: #000 !important;
+      font-weight: 500;
+      margin: 0 5px;
+    }
+    .search-box {
+      border-radius: 25px;
+      padding: 5px 15px;
+      border: 1px solid #ddd;
+      width: 300px;
+    }
+    .btn-search {
+      border-radius: 50%;
+      margin-left: -40px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+    }
+    .cart-icon {
+      font-size: 1.2rem;
+      color: #000;
+      margin-left: 15px;
+    }
+   #cart-count {
+  position: absolute;
+  top: 35px;   /* distance from top of the cart icon */
+  right: 100px; /* distance from right edge of the cart icon */
+  transform: none; /* remove translate-middle to control placement manually */
+  font-size: 0.75rem;
+}
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      
+      <!-- Left: Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+        <img src="{% static 'main/images/logo.jpg' %}" alt="Logo" width="70" class="me-2" style="border-radius: 50%;">
+        Supplyhive
+      </a>
+
+      <!-- Toggle for mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Center: Menu -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav fs-4">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'shop' %}">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Right: Login/Register + Search + Cart -->
+      <div class="d-flex align-items-center fs-4">
+        {% if user.is_authenticated %}
+          <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="nav-link">Login/Register</a>
+        {% endif %}
+
+        <!-- Search -->
+        <form class="d-flex ms-3" method="get" action="{% url 'shop' %}">
+          <input class="search-box" type="search" name="q" placeholder="Search for Stationery" value="{{ q|default:'' }}">
+          <button class="btn-search" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+
+        <!-- Cart -->
+        <a href="{% url 'cart' %}" class="cart-icon fs-4">
+          <i class="bi bi-cart"></i>
+          <span id="cart-count" class="badge rounded-pill bg-danger">
+           0
+          </span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container my-4">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Footer -->
+ <footer class="text-dark pt-5 pb-3" style="background-color: #e5c3c3;;">
+  <div class="container">
+    <div class="row">
+      <!-- Company -->
+      <div class="col-md-2">
+        <h4 class="fw-bold">Company</h4>
+        <ul class="list-unstyled fs-5">
+          <li><a href="#" class="text-muted text-decoration-none">About us</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Supplyhive corporate</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Careers</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Team</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact us -->
+      <div class="col-md-2">
+        <h4 class="fw-bold">Contact us</h4>
+        <ul class="list-unstyled fs-5">
+          <li><a href="#" class="text-muted text-decoration-none">Help & Support</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Partner with us</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Ride with us</a></li>
+        </ul>
+      </div>
+
+      <!-- Available in -->
+      <div class="col-md-2">
+        <h4 class="fw-bold">Available in</h4>
+        <ul class="list-unstyled fs-5">
+          <li><a href="#" class="text-muted text-decoration-none">Coimbatore</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Bengaluru</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Chennai</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Kolkata</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3">
+        <h4 class="fw-bold">Legal</h4>
+        <ul class="list-unstyled fs-5">
+          <li><a href="#" class="text-muted text-decoration-none">Terms & Conditions</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Cookie policy</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Information -->
+      <div class="col-md-3">
+        <h4 class="fw-bold">Information</h4>
+        <ul class="list-unstyled fs-5">
+          <li><a href="#" class="text-muted text-decoration-none">Location</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Email</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Social Media</a></li>
+        </ul>
+        <!-- Social Icons -->
+        <div class="mt-2 fs-2">
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" width="24" alt="Instagram"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="24" class="ms-2" alt="Facebook"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="24" class="ms-2" alt="WhatsApp"></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- App Download -->
+    <div class="row mt-4 align-items-center">
+      <div class="col-md-6">
+        <h3 class="fw-bold mb-2">For better experience, download the app now</h3>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" width="150" class="me-2" alt="Google Play"></a>
+        <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="150" alt="App Store"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Function to update cart count badge
+    function updateCartIcon() {
+      const cartBadge = document.getElementById("cart-count");
+      if (cartBadge) {
+        cartBadge.innerText = cart.length;
+      }
+    }
+
+    updateCartIcon(); // update badge on page load
+  });
+</script>
+
+  
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+      
+</body>
+</html>

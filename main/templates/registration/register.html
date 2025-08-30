@@ -1,0 +1,415 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - Stationery Store{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="auth-card">
+                    <div class="auth-header text-center mb-4">
+                        <i class="fas fa-user-plus auth-icon"></i>
+                        <h2 class="auth-title">Create Account</h2>
+                        <p class="auth-subtitle">Join our stationery community</p>
+                    </div>
+                    
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <form method="post" id="registerForm" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <!-- First Name -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <div class="form-floating">
+                                        <input type="text" 
+                                               class="form-control {% if form.first_name.errors %}is-invalid{% endif %}" 
+                                               id="id_first_name" 
+                                               name="first_name" 
+                                               placeholder="First Name"
+                                               value="{{ form.first_name.value|default:'' }}"
+                                               required>
+                                        <label for="id_first_name">
+                                            <i class="fas fa-user me-2"></i>First Name *
+                                        </label>
+                                    </div>
+                                    {% if form.first_name.errors %}
+                                        <div class="invalid-feedback">
+                                            {{ form.first_name.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <!-- Last Name -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <div class="form-floating">
+                                        <input type="text" 
+                                               class="form-control {% if form.last_name.errors %}is-invalid{% endif %}" 
+                                               id="id_last_name" 
+                                               name="last_name" 
+                                               placeholder="Last Name"
+                                               value="{{ form.last_name.value|default:'' }}"
+                                               required>
+                                        <label for="id_last_name">
+                                            <i class="fas fa-user me-2"></i>Last Name *
+                                        </label>
+                                    </div>
+                                    {% if form.last_name.errors %}
+                                        <div class="invalid-feedback">
+                                            {{ form.last_name.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Username -->
+                        <div class="form-group mb-3">
+                            <div class="form-floating">
+                                <input type="text" 
+                                       class="form-control {% if form.username.errors %}is-invalid{% endif %}" 
+                                       id="id_username" 
+                                       name="username" 
+                                       placeholder="Username"
+                                       value="{{ form.username.value|default:'' }}"
+                                       required>
+                                <label for="id_username">
+                                    <i class="fas fa-at me-2"></i>Username *
+                                </label>
+                            </div>
+                            {% if form.username.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.username.errors.0 }}
+                                </div>
+                            {% else %}
+                                <div class="form-text">Username must be 3-30 characters long.</div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="form-group mb-3">
+                            <div class="form-floating">
+                                <input type="email" 
+                                       class="form-control {% if form.email.errors %}is-invalid{% endif %}" 
+                                       id="id_email" 
+                                       name="email" 
+                                       placeholder="Email Address"
+                                       value="{{ form.email.value|default:'' }}"
+                                       required>
+                                <label for="id_email">
+                                    <i class="fas fa-envelope me-2"></i>Email Address *
+                                </label>
+                            </div>
+                            {% if form.email.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.email.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row">
+                            <!-- Password -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <div class="form-floating position-relative">
+                                        <input type="password" 
+                                               class="form-control {% if form.password1.errors %}is-invalid{% endif %}" 
+                                               id="id_password1" 
+                                               name="password1" 
+                                               placeholder="Password"
+                                               required>
+                                        <label for="id_password1">
+                                            <i class="fas fa-lock me-2"></i>Password *
+                                        </label>
+                                        <button type="button" class="btn btn-outline-secondary password-toggle" data-target="id_password1">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    {% if form.password1.errors %}
+                                        <div class="invalid-feedback">
+                                            {{ form.password1.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <!-- Confirm Password -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <div class="form-floating position-relative">
+                                        <input type="password" 
+                                               class="form-control {% if form.password2.errors %}is-invalid{% endif %}" 
+                                               id="id_password2" 
+                                               name="password2" 
+                                               placeholder="Confirm Password"
+                                               required>
+                                        <label for="id_password2">
+                                            <i class="fas fa-lock me-2"></i>Confirm *
+                                        </label>
+                                        <button type="button" class="btn btn-outline-secondary password-toggle" data-target="id_password2">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    {% if form.password2.errors %}
+                                        <div class="invalid-feedback">
+                                            {{ form.password2.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Password Requirements -->
+                        <div class="password-requirements mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Password must be at least 8 characters long and contain both letters and numbers.
+                            </small>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="form-group mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" class="auth-link">Terms of Service</a> and 
+                                    <a href="#" class="auth-link">Privacy Policy</a> *
+                                </label>
+                                <div class="invalid-feedback">
+                                    You must agree to the terms and conditions.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-auth btn-lg w-100 mb-3">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </button>
+                        
+                        <!-- Login Link -->
+                        <div class="text-center">
+                            <p class="auth-switch">
+                                Already have an account? 
+                                <a href="{% url 'login' %}" class="auth-link">Sign In</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.auth-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #93b3d0 0%, #92d2d5 100%);
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-icon {
+    font-size: 4rem;
+    color: #4facfe;
+    margin-bottom: 1rem;
+}
+
+.auth-title {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.form-control {
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    z-index: 10;
+}
+
+.btn-auth {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: 600;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+    color: white;
+}
+
+.auth-link {
+    color: #4facfe;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-link:hover {
+    color: #3f8bfe;
+    text-decoration: underline;
+}
+
+.auth-switch {
+    color: #6c757d;
+    margin: 0;
+}
+
+.form-check-input:checked {
+    background-color: #4facfe;
+    border-color: #4facfe;
+}
+
+.password-requirements {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 0.75rem;
+    border-left: 4px solid #4facfe;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Password toggle functionality
+    const toggleButtons = document.querySelectorAll('.password-toggle');
+    
+    toggleButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            const passwordField = document.getElementById(targetId);
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            
+            const icon = this.querySelector('i');
+            if (type === 'password') {
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            } else {
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            }
+        });
+    });
+    
+    // Form validation
+    const form = document.getElementById('registerForm');
+    const inputs = form.querySelectorAll('input[required]');
+    
+    // Real-time validation
+    inputs.forEach(input => {
+        input.addEventListener('blur', validateField);
+        input.addEventListener('input', function() {
+            if (this.classList.contains('is-invalid')) {
+                validateField.call(this);
+            }
+        });
+    });
+    
+    function validateField() {
+        const value = this.value.trim();
+        const fieldName = this.name;
+        let isValid = true;
+        
+        // Basic required field check
+        if (value === '') {
+            isValid = false;
+        }
+        
+        // Specific validations
+        switch(fieldName) {
+            case 'username':
+                isValid = value.length >= 3 && value.length <= 30 && /^[a-zA-Z0-9_]+$/.test(value);
+                break;
+            case 'email':
+                isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+                break;
+            case 'first_name':
+            case 'last_name':
+                isValid = value.length >= 2 && /^[a-zA-Z\s'-]+$/.test(value);
+                break;
+            case 'password1':
+                isValid = value.length >= 8 && /(?=.*[a-zA-Z])(?=.*\d)/.test(value);
+                break;
+            case 'password2':
+                const password1 = document.getElementById('id_password1').value;
+                isValid = value === password1 && value.length >= 8;
+                break;
+        }
+        
+        this.classList.remove('is-valid', 'is-invalid');
+        if (value !== '') {
+            if (isValid) {
+                this.classList.add('is-valid');
+            } else {
+                this.classList.add('is-invalid');
+            }
+        }
+    }
+    
+    // Password confirmation validation
+    const password1 = document.getElementById('id_password1');
+    const password2 = document.getElementById('id_password2');
+    
+    function checkPasswordMatch() {
+        if (password2.value !== '' && password1.value !== password2.value) {
+            password2.classList.remove('is-valid');
+            password2.classList.add('is-invalid');
+        } else if (password2.value !== '' && password1.value === password2.value && password2.value.length >= 8) {
+            password2.classList.remove('is-invalid');
+            password2.classList.add('is-valid');
+        }
+    }
+    
+    password1.addEventListener('input', checkPasswordMatch);
+    password2.addEventListener('input', checkPasswordMatch);
+});
+</script>
+{% endblock %}

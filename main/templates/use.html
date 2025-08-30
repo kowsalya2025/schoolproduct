@@ -1,0 +1,141 @@
+
+ <div class="container-fluid my-4">
+  <div class="row">
+    
+    <!-- Sidebar -->
+    <div class="col-md-3">
+      <div class="p-3 bg-primary text-white rounded mb-3">
+        <h5>Categories</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none d-block py-1">Offices Basics</a></li>
+          <li><a href="#" class="text-white text-decoration-none d-block py-1">Files & Folders</a></li>
+          <li><a href="#" class="text-white text-decoration-none d-block py-1">Paper & Notebooks</a></li>
+          <li><a href="#" class="text-white text-decoration-none d-block py-1">Pens & Writing</a></li>
+          <li><a href="#" class="text-white text-decoration-none d-block py-1">School Supplies</a></li>
+        </ul>
+      </div>
+
+      <div class="p-3 bg-primary text-white rounded">
+        <h6>Filter by Price</h6>
+        <div class="form-check">
+          <input class="form-check-input price-filter" type="checkbox" value="50-100" checked>
+          <label class="form-check-label">Rs. 50-100</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input price-filter" type="checkbox" value="100-200">
+          <label class="form-check-label">Rs. 100-200</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input price-filter" type="checkbox" value="200-300">
+          <label class="form-check-label">Rs. 200-300</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input price-filter" type="checkbox" value="300-500">
+          <label class="form-check-label">Rs. 300-500</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="col-md-9">
+      <p>Showing Result <span id="result-count">0</span> products</p>
+      <div class="row g-4" id="product-list">
+        
+        <!-- Product Card -->
+        <div class="col-md-4 product-card" data-price="50">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/calc.jpg' %}" class="card-img-top p-3" alt="Calculator">
+            <div class="card-body">
+              <h6 class="card-title">Scientific Calculator</h6>
+              <div class="text-warning mb-2">★★★★★</div>
+              <p class="mb-1"><strong>Rs. 50</strong></p>
+              <p class="text-muted small">Buy a pack of 10 @ Rs. 249</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+        <div class="col-md-4 product-card" data-price="120">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/stapler.jpg' %}" class="card-img-top p-3" alt="Stapler">
+            <div class="card-body">
+              <h6 class="card-title">Stapler</h6>
+              <div class="text-warning mb-2">★★★★★</div>
+              <p class="mb-1"><strong>Rs. 120</strong></p>
+              <p class="text-muted small">Buy 3 or more @ Rs. 101.20</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+        <div class="col-md-4 product-card" data-price="80">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/notebook.jpg' %}" class="card-img-top p-3" alt="Notebook">
+            <div class="card-body">
+              <h6 class="card-title">Notebook Set</h6>
+              <div class="text-warning mb-2">★★★★☆</div>
+              <p class="mb-1"><strong>Rs. 80</strong></p>
+              <p class="text-muted small">Buy 5+ @ Rs. 350</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript Functionality -->
+<script>
+  let cart = [];
+
+  // Update cart count
+  function updateCart() {
+    alert("Cart Items: " + cart.length);
+  }
+
+  // Add to cart functionality
+  document.querySelectorAll(".add-to-cart").forEach(btn => {
+    btn.addEventListener("click", function() {
+      let productName = this.closest(".card-body").querySelector(".card-title").innerText;
+      cart.push(productName);
+      alert(productName + " added to cart!");
+      updateCart();
+    });
+  });
+
+  // Price filter functionality
+  document.querySelectorAll(".price-filter").forEach(filter => {
+    filter.addEventListener("change", filterProducts);
+  });
+
+  function filterProducts() {
+    let selectedRanges = Array.from(document.querySelectorAll(".price-filter:checked"))
+      .map(cb => cb.value);
+
+    let products = document.querySelectorAll(".product-card");
+    let visibleCount = 0;
+
+    products.forEach(product => {
+      let price = parseInt(product.dataset.price);
+
+      let isVisible = selectedRanges.some(range => {
+        let [min, max] = range.split("-").map(Number);
+        return price >= min && price <= max;
+      });
+
+      product.style.display = isVisible ? "block" : "none";
+      if (isVisible) visibleCount++;
+    });
+
+    document.getElementById("result-count").innerText = visibleCount;
+  }
+
+  // Initial load
+  filterProducts();
+</script> 
+
+

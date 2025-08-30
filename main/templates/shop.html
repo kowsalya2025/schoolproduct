@@ -1,0 +1,250 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+ .bannerimg {
+      width: 100%;       /* Fill container width */
+      max-width: 1200px; /* Optional: limit max width */
+      height: auto;      /* Keep aspect ratio */
+      display: block;
+      margin: 0 auto;    /* Center if max-width is used */
+  }
+  
+  .productcard img, .product-card img {
+      width: 100%;       /* Make image take full card width */
+      height: 350px;     /* Set fixed height for all images */
+      object-fit: cover; /* Crop/scale image to fill the area */
+      display: block;
+      margin: 0 auto;
+  }
+
+
+</style>
+
+<div class="container-fluid"><img src="{% static 'main/images/banner.webp' %}" alt=""  class="bannerimg">
+<h1 class="my-5 text-center">"Where Ideas Begin - Shop Smart, Stay Sharp!"</h1></div>
+
+
+ <div class="container-fluid my-4">
+  <h3 class="my-5 text-center">Office Basics</h3>
+  <div class="row">
+    
+    <!-- Sidebar -->
+    <div class="col-md-3">
+      <div class="p-3 bg-primary text-white rounded mb-3">
+        <h5>Categories</h5>
+        <ul class="list-unstyled fs-4">
+          <li><a href="{% url 'shop' %}" class="text-decoration-none d-block py-1" style="color: black;">Offices Basics</a></li>
+          <li><a href="{% url 'files' %}" class="text-white text-decoration-none d-block py-1">Files & Folders</a></li>
+          <li><a href="{% url 'paper' %}" class="text-white text-decoration-none d-block py-1">Paper & Notebooks</a></li>
+          <li><a href="{% url 'pen' %}" class="text-white text-decoration-none d-block py-1">Pens & Writing</a></li>
+          <li><a href="{% url 'school' %}" class="text-white text-decoration-none d-block py-1">School Supplies</a></li>
+        </ul>
+      </div>
+
+      <div class="p-3 bg-primary text-white rounded">
+        <h6>Filter by Price</h6>
+        <div class="form-check fs-4">
+          <input class="form-check-input price-filter" type="checkbox" value="50-100" checked>
+          <label class="form-check-label">Rs. 50-100</label>
+        </div>
+        <div class="form-check fs-4">
+          <input class="form-check-input price-filter" type="checkbox" value="100-200">
+          <label class="form-check-label">Rs. 100-200</label>
+        </div>
+        <div class="form-check fs-4">
+          <input class="form-check-input price-filter" type="checkbox" value="200-300">
+          <label class="form-check-label">Rs. 200-300</label>
+        </div>
+        <div class="form-check fs-4">
+          <input class="form-check-input price-filter" type="checkbox" value="300-500">
+          <label class="form-check-label">Rs. 300-500</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="col-md-9">
+      <h5>Showing Result <span id="result-count">0</span> products</h5>
+      <div class="row g-4" id="product-list">
+        
+        <!-- Product Card -->
+        <div class="col-md-4 product-card" data-price="50">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/Office1.jpg' %}" class="card-img-top p-3" alt="Calculator">
+            <div class="card-body">
+              <h4 class="card-title">Scientific Calculator</h4>
+              <div class="text-warning mb-2 fs-4">★★★★★</div>
+              <p class="mb-1 fs-5"><strong>Rs. 50</strong></p>
+              <p class="text-muted fs-5">Buy a pack of 10 @ Rs. 249</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+        <div class="col-md-4 product-card" data-price="120">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/office2.webp' %}" class="card-img-top p-3" alt="Stapler">
+            <div class="card-body">
+              <h4 class="card-title">Stapler</h4>
+              <div class="text-warning mb-2 fs-4">★★★★★</div>
+              <p class="mb-1 fs-5"><strong>Rs. 120</strong></p>
+              <p class="text-muted fs-5">Buy 3 or more @ Rs. 101.20</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+        <div class="col-md-4 product-card" data-price="80">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/office3.webp' %}" class="card-img-top p-3" alt="Notebook">
+            <div class="card-body">
+              <h4 class="card-title">Scissors</h4>
+              <div class="text-warning mb-2 fs-4">★★★★☆</div>
+              <p class="mb-1 fs-5"><strong>Rs. 80</strong></p>
+              <p class="text-muted fs-5">Buy 5+ @ Rs. 350</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-md-4 product-card" data-price="90">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/office2.webp' %}" class="card-img-top p-3" alt="Stapler">
+            <div class="card-body">
+              <h4 class="card-title">Stapler</h4>
+              <div class="text-warning mb-2 fs-4">★★★★★</div>
+              <p class="mb-1 fs-5"><strong>Rs. 90</strong></p>
+              <p class="text-muted fs-5">Buy 3 or more @ Rs. 85</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+
+          <div class="col-md-4 product-card" data-price="80">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/office3.webp' %}" class="card-img-top p-3" alt="Notebook">
+            <div class="card-body">
+              <h4 class="card-title">Notebook Set</h4>
+              <div class="text-warning mb-2 fs-4">★★★★☆</div>
+              <p class="mb-1 fs-5"><strong>Rs. 80</strong></p>
+              <p class="text-muted fs-5">Buy 5+ @ Rs. 350</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+
+            <div class="col-md-4 product-card" data-price="80">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#e3f0ff;">
+            <img src="{% static 'main/images/office3.webp' %}" class="card-img-top p-3" alt="Notebook">
+            <div class="card-body">
+              <h4 class="card-title">Notebook Set</h4>
+              <div class="text-warning mb-2 fs-4">★★★★☆</div>
+              <p class="mb-1 fs-5"><strong>Rs. 80</strong></p>
+              <p class="text-muted fs-5">Buy 5+ @ Rs. 350</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript Functionality -->
+
+<script>
+  // Load cart from localStorage
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function updateCartIcon() {
+    document.getElementById("cart-count").innerText = cart.length;
+  }
+
+  updateCartIcon(); // on page load
+
+  // Add to cart functionality
+  document.querySelectorAll(".add-to-cart").forEach(btn => {
+    btn.addEventListener("click", function() {
+      const card = this.closest(".card");
+      let product = {
+        name: card.querySelector(".card-title").innerText,
+        price: parseFloat(card.querySelector("strong").innerText.replace("Rs. ", "")),
+        image: card.querySelector("img").src,
+        quantity: 1
+      };
+
+      // Check if product already in cart
+      let existing = cart.find(p => p.name === product.name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push(product);
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartIcon();
+      alert(product.name + " added to cart!");
+    });
+  });
+
+  // Price filter functionality
+  document.querySelectorAll(".price-filter").forEach(filter => {
+    filter.addEventListener("change", filterProducts);
+  });
+
+  function filterProducts() {
+    let selectedRanges = Array.from(document.querySelectorAll(".price-filter:checked"))
+      .map(cb => cb.value);
+
+    let products = document.querySelectorAll(".product-card");
+    let visibleCount = 0;
+
+    products.forEach(product => {
+      let price = parseInt(product.dataset.price);
+      let isVisible = selectedRanges.some(range => {
+        let [min, max] = range.split("-").map(Number);
+        return price >= min && price <= max;
+      });
+
+      product.style.display = isVisible ? "block" : "none";
+      if (isVisible) visibleCount++;
+    });
+
+    document.getElementById("result-count").innerText = visibleCount;
+  }
+
+  // Initial load
+  filterProducts();
+
+  // Ensure the cart count badge shows correct number on page load
+document.addEventListener("DOMContentLoaded", function() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartBadge = document.getElementById("cart-count");
+  if (cartBadge) {
+    cartBadge.innerText = cart.length;
+  }
+});
+
+</script>
+
+
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

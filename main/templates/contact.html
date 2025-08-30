@@ -1,0 +1,682 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+ .bannerimg {
+      width: 100%;       /* Fill container width */
+      max-width: 1200px; /* Optional: limit max width */
+      height: auto;      /* Keep aspect ratio */
+      display: block;
+      margin: 0 auto;    /* Center if max-width is used */
+  }
+        .contact-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+        
+        .contact-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            width: 220px;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(25, 118, 210, 0.3);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .contact-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            font-size: 1rem;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .map-container {
+            margin-top: 3rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            height: 400px;
+            background: #f5f5f5;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #e8f5e8 25%, transparent 25%), 
+                        linear-gradient(-45deg, #e8f5e8 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #e8f5e8 75%), 
+                        linear-gradient(-45deg, transparent 75%, #e8f5e8 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-overlay h5 {
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .map-overlay p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .contact-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            min-height: 100vh;
+        }
+        
+        .contact-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .section-description {
+            color: #6c757d;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .form-floating > label {
+            color: #6c757d;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #2196f3;
+            box-shadow: 0 0 0 0.2rem rgba(33, 150, 243, 0.25);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(25, 118, 210, 0.4);
+            background: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
+        }
+        
+        .btn-submit:disabled {
+            opacity: 0.6;
+            transform: none;
+            box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
+        }
+        
+        .invalid-feedback {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .valid-feedback {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .required-asterisk {
+            color: #dc3545;
+            margin-left: 3px;
+        }
+        
+        .char-counter {
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+        
+        .char-counter.warning {
+            color: #fd7e14;
+        }
+        
+        .char-counter.danger {
+            color: #dc3545;
+        }
+</style>
+
+<div class="container-fluid"><img src="{% static 'main/images/banner.webp' %}" alt=""  class="bannerimg">
+<h1 class="my-5 text-center">"Your Perfect Stationery Partner is just a Message Away"</h1></div>
+
+<section class="contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Section Header -->
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <h2 class="section-title">Contact Details</h2>
+                    </div>
+                </div>
+                
+                <!-- Contact Cards -->
+                <div class="row g-4 mb-4">
+                    <!-- Location Card -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h2 class="contact-title">Location</h2>
+                            <div class="contact-info">
+                                78 Beechwood Ave.<br>
+                                Sarasota, FL 34231
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Email Card -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h2 class="contact-title">E-mail</h2>
+                            <div class="contact-info">
+                                <a href="mailto:example@gmail.com">example@gmail.com</a><br>
+                                <a href="mailto:debra.holt@example.com">debra.holt@example.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Card -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h2 class="contact-title">Contact</h2>
+                            <div class="contact-info">
+                                <a href="tel:019457896332">019457896332</a><br>
+                                <a href="tel:016457896333">016457896333</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    <section class="my-5">
+         <!-- Map Section -->
+                <div class="row">
+                   <img src="{% static 'main/images/map.webp' %}" alt="" style="height: 500px;">
+                </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Header -->
+                <h1 class="section-title">Have a List? We've Got the Stationery—Contact Us Now!</h1>
+                <h2 class="section-subtitle">Write Us</h2>
+                <p class="section-description">
+                    We are always happy to be of service to you. Be sure to listen to the prompt to help direct you to the right person.
+                </p>
+                
+                <!-- Contact Form -->
+                <form id="contactForm" novalidate>
+                    <div class="row">
+                        <!-- Name Field -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="name" placeholder="Enter your Name" required>
+                                    <label for="name">Name <span class="required-asterisk">*</span></label>
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please provide a valid name (minimum 2 characters).
+                                </div>
+                                <div class="valid-feedback">
+                                    Looks good!
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Email Field -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="email" placeholder="Enter Email ID" required>
+                                    <label for="email">Email <span class="required-asterisk">*</span></label>
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please provide a valid email address.
+                                </div>
+                                <div class="valid-feedback">
+                                    Looks good!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Phone Number Field -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="form-floating">
+                                    <input type="tel" class="form-control" id="phone" placeholder="Enter your number" required>
+                                    <label for="phone">Phone Number <span class="required-asterisk">*</span></label>
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please provide a valid phone number (10-15 digits).
+                                </div>
+                                <div class="valid-feedback">
+                                    Looks good!
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Subject Field -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="form-floating">
+                                    <select class="form-select" id="subject" required>
+                                        <option value="" selected disabled>Choose subject</option>
+                                        <option value="bulk-order">Bulk Order Inquiry</option>
+                                        <option value="pricing">Pricing Information</option>
+                                        <option value="custom-stationery">Custom Stationery</option>
+                                        <option value="shipping">Shipping & Delivery</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="support">Customer Support</option>
+                                    </select>
+                                    <label for="subject">Subject <span class="required-asterisk">*</span></label>
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please select a subject.
+                                </div>
+                                <div class="valid-feedback">
+                                    Perfect!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message Field -->
+                    <div class="form-group">
+                        <div class="form-floating">
+                            <textarea class="form-control" id="message" placeholder="Enter Message" style="height: 120px" required maxlength="1000"></textarea>
+                            <label for="message">Message <span class="required-asterisk">*</span></label>
+                        </div>
+                        <div class="char-counter" id="charCounter">0/1000 characters</div>
+                        <div class="invalid-feedback">
+                            Please provide a message (minimum 10 characters).
+                        </div>
+                        <div class="valid-feedback">
+                            Great message!
+                        </div>
+                    </div>
+                    
+                    <!-- Terms and Privacy -->
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a> <span class="required-asterisk">*</span>
+                            </label>
+                            <div class="invalid-feedback">
+                                You must agree to the terms and privacy policy.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-submit btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle fa-2x mb-2"></i>
+                    <h4>Message Sent Successfully!</h4>
+                    <p>Thank you for contacting us. We'll get back to you within 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            const messageField = document.getElementById('message');
+            const charCounter = document.getElementById('charCounter');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Character counter for message field
+            messageField.addEventListener('input', function() {
+                const currentLength = this.value.length;
+                const maxLength = 1000;
+                charCounter.textContent = `${currentLength}/${maxLength} characters`;
+                
+                // Update counter color based on usage
+                charCounter.className = 'char-counter';
+                if (currentLength > maxLength * 0.9) {
+                    charCounter.classList.add('danger');
+                } else if (currentLength > maxLength * 0.75) {
+                    charCounter.classList.add('warning');
+                }
+            });
+            
+            // Custom validation functions
+            function validateName(name) {
+                return name.length >= 2 && /^[a-zA-Z\s'-]+$/.test(name);
+            }
+            
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+            
+            function validatePhone(phone) {
+                const phoneRegex = /^[\+]?[\d\s\-\(\)]{10,15}$/;
+                return phoneRegex.test(phone.replace(/\s/g, ''));
+            }
+            
+            function validateMessage(message) {
+                return message.length >= 10 && message.length <= 1000;
+            }
+            
+            // Real-time validation
+            function addRealTimeValidation(field, validator) {
+                field.addEventListener('blur', function() {
+                    const isValid = validator(this.value.trim());
+                    this.classList.remove('is-valid', 'is-invalid');
+                    
+                    if (this.value.trim() === '') {
+                        // Don't show validation state for empty fields on blur
+                        return;
+                    }
+                    
+                    if (isValid) {
+                        this.classList.add('is-valid');
+                    } else {
+                        this.classList.add('is-invalid');
+                    }
+                });
+                
+                field.addEventListener('input', function() {
+                    // Clear validation state while typing
+                    if (this.classList.contains('is-invalid') || this.classList.contains('is-valid')) {
+                        const isValid = validator(this.value.trim());
+                        this.classList.remove('is-valid', 'is-invalid');
+                        
+                        if (this.value.trim() !== '') {
+                            if (isValid) {
+                                this.classList.add('is-valid');
+                            } else {
+                                this.classList.add('is-invalid');
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Add real-time validation to fields
+            addRealTimeValidation(document.getElementById('name'), validateName);
+            addRealTimeValidation(document.getElementById('email'), validateEmail);
+            addRealTimeValidation(document.getElementById('phone'), validatePhone);
+            addRealTimeValidation(document.getElementById('message'), validateMessage);
+            
+            // Subject validation
+            document.getElementById('subject').addEventListener('change', function() {
+                this.classList.remove('is-valid', 'is-invalid');
+                if (this.value) {
+                    this.classList.add('is-valid');
+                } else {
+                    this.classList.add('is-invalid');
+                }
+            });
+            
+            // Terms checkbox validation
+            document.getElementById('terms').addEventListener('change', function() {
+                this.classList.remove('is-valid', 'is-invalid');
+                if (this.checked) {
+                    this.classList.add('is-valid');
+                } else {
+                    this.classList.add('is-invalid');
+                }
+            });
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value.trim();
+                const terms = document.getElementById('terms').checked;
+                
+                // Validate all fields
+                let isValid = true;
+                
+                // Validate name
+                const nameField = document.getElementById('name');
+                nameField.classList.remove('is-valid', 'is-invalid');
+                if (!validateName(name)) {
+                    nameField.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    nameField.classList.add('is-valid');
+                }
+                
+                // Validate email
+                const emailField = document.getElementById('email');
+                emailField.classList.remove('is-valid', 'is-invalid');
+                if (!validateEmail(email)) {
+                    emailField.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    emailField.classList.add('is-valid');
+                }
+                
+                // Validate phone
+                const phoneField = document.getElementById('phone');
+                phoneField.classList.remove('is-valid', 'is-invalid');
+                if (!validatePhone(phone)) {
+                    phoneField.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    phoneField.classList.add('is-valid');
+                }
+                
+                // Validate subject
+                const subjectField = document.getElementById('subject');
+                subjectField.classList.remove('is-valid', 'is-invalid');
+                if (!subject) {
+                    subjectField.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    subjectField.classList.add('is-valid');
+                }
+                
+                // Validate message
+                const messageField = document.getElementById('message');
+                messageField.classList.remove('is-valid', 'is-invalid');
+                if (!validateMessage(message)) {
+                    messageField.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    messageField.classList.add('is-valid');
+                }
+                
+                // Validate terms
+                const termsField = document.getElementById('terms');
+                termsField.classList.remove('is-valid', 'is-invalid');
+                if (!terms) {
+                    termsField.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    termsField.classList.add('is-valid');
+                }
+                
+                // If form is valid, simulate submission
+                if (isValid) {
+                    const submitBtn = form.querySelector('.btn-submit');
+                    const originalText = submitBtn.innerHTML;
+                    
+                    // Show loading state
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+                    
+                    // Simulate form submission delay
+                    setTimeout(function() {
+                        // Hide form and show success message
+                        form.style.display = 'none';
+                        successMessage.style.display = 'block';
+                        
+                        // Reset form after showing success
+                        setTimeout(function() {
+                            form.reset();
+                            form.style.display = 'block';
+                            successMessage.style.display = 'none';
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalText;
+                            
+                            // Clear all validation classes
+                            form.querySelectorAll('.form-control, .form-select, .form-check-input').forEach(field => {
+                                field.classList.remove('is-valid', 'is-invalid');
+                            });
+                            
+                            // Reset character counter
+                            charCounter.textContent = '0/1000 characters';
+                            charCounter.className = 'char-counter';
+                        }, 3000);
+                    }, 2000);
+                } else {
+                    // Scroll to first invalid field
+                    const firstInvalid = form.querySelector('.is-invalid');
+                    if (firstInvalid) {
+                        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstInvalid.focus();
+                    }
+                }
+            });
+            
+            // Prevent form submission on Enter in input fields (except textarea)
+            form.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+{% endblock %}

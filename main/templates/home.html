@@ -1,0 +1,570 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+      .team-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .team-content {
+            padding: 2rem;
+            text-align: center;
+            background: white;
+        }
+        
+        .team-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-role {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            font-size: 1.2rem;
+            color: #5a6c7d;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+        }
+        
+        .team-section {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+        
+        /* Professional avatar placeholders */
+        .team-image.placeholder-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+        
+        .team-image.placeholder-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+        
+        .team-image.placeholder-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+
+          .productcard img, .product-card img {
+      width: 100%;       /* Make image take full card width */
+      height: 350px;     /* Set fixed height for all images */
+      object-fit: cover; /* Crop/scale image to fill the area */
+      display: block;
+      margin: 0 auto;
+  }
+
+      .testimonial-section {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #007bff;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-quote {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #495057;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        
+        .testimonial-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-title {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 20px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #6c757d;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .testimonial-card {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .testimonial-quote {
+                font-size: 1rem;
+            }
+        }
+</style>
+<div class="container my-5">
+    <div class="d-flex align-items-center justify-content-between">
+        <!-- Left image -->
+        <div class="flex-shrink-0">
+            <img src="{% static 'main/images/pencil1.webp' %}" 
+                 class="img-fluid rounded shadow-sm" 
+                 alt="Notebook" 
+                 style="max-height: 300px;">
+        </div>
+
+        <!-- Center promo with bag + banner -->
+        <div class="text-center mx-3 position-relative">
+            <img src="{% static 'main/images/pencil2.jpg' %}" 
+                 class="img-fluid" 
+                 alt="Bag" 
+                 style="max-height: 300px;">
+            <div class="promo-banner position-absolute top-0 start-50 translate-middle-x mt-0 px-4 py-2 rounded"
+                 style="background: red; color: white; font-size: 1.5rem; font-weight: bold;">
+                Upto 50% off on Bulk Order
+            </div>
+        </div>
+
+        <!-- Right image -->
+        <div class="flex-shrink-0">
+            <img src="{% static 'main/images/pencil3.jpg' %}" 
+                 class="img-fluid rounded shadow-sm" 
+                 alt="Highlighters" 
+                 style="max-height: 300px;">
+        </div>
+    </div>
+</div>
+
+
+<div class="container my-5 text-center">
+    <!-- Heading -->
+    <h2 class="fw-bold">Essential Stationery, Exceptional Supply</h2>
+    <h5 class="text-muted mb-5">
+        From pens to paper, we deliver quality tools that power classrooms, offices, and creativity. <br>
+        Bulk pricing, reliable service, and everything your workspace needs—right at your fingertips.
+    </h5>
+
+    <!-- Images Row -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <img src="{% static 'main/images/pencil4.avif' %}" class="card-img-top rounded" alt="Notebooks">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <img src="{% static 'main/images/pencil5.jpg' %}" class="card-img-top rounded" alt="Colors">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <img src="{% static 'main/images/pencil6.avif' %}" class="card-img-top rounded" alt="Files">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Carousel Dots -->
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-dark btn-sm rounded-circle mx-1"></button>
+        <button type="button" class="btn btn-secondary btn-sm rounded-circle mx-1"></button>
+    </div>
+</div>
+
+
+<div class="container my-5">
+    <div class="row align-items-center">
+        <!-- Left Column: Text -->
+        <div class="col-md-7">
+            <h2 class="fw-bold">1. Writing Essentials</h2>
+            <h3>
+                From everyday ballpoint pens to premium gel pens and highlighters, 
+                our writing tools ensure clarity, comfort, and reliability. 
+                Perfect for classrooms, offices, or creative spaces, these essentials 
+                are built to support productivity and expression at every level.
+            </h3>
+
+            <h2 class="fw-bold mt-4">2. Paper Products</h2>
+            <h3>
+                Whether it’s notebooks, notepads, printer paper, or sticky notes, 
+                our paper supplies cover every need. Designed for durability and smooth performance, 
+                these products are ideal for note-taking, organizing, printing, 
+                or planning in any setting.
+            </h3>
+
+            <h2 class="fw-bold mt-4">3. Classroom & Office Tools</h2>
+            <h3>
+                Keep workspaces equipped and efficient with rulers, staplers, scissors, 
+                erasers, and more. These tools bring order and precision to daily tasks, 
+                making them indispensable in both educational and professional environments.
+            </h3>
+        </div>
+
+        <!-- Right Column: Image -->
+        <div class="col-md-5 text-center">
+            <img src="{% static 'main/images/pencil7.avif' %}" 
+                 class="img-fluid rounded shadow" 
+                 alt="Notebook with Pen">
+        </div>
+    </div>
+</div>
+
+
+
+<section>
+<div class="col-md-12  my-5">
+   <h2 class="text-center">Featured Product</h2>
+      <div class="row g-4 my-5" id="product-list">
+        
+        <!-- Product Card -->
+        <div class="col-md-4 product-card" data-price="50">
+          <div class="card text-center shadow-sm border-0 h-100" style="background:#88b6eb;">
+            <img src="{% static 'main/images/Office1.jpg' %}" class="card-img-top p-3" alt="Calculator">
+            <div class="card-body">
+              <h4 class="card-title">Scientific Calculator</h4>
+              <div class="text-warning mb-2 fs-4">★★★★★</div>
+              <p class="mb-1 fs-5"><strong>Rs. 50</strong></p>
+              <p class="text-muted fs-5">Buy a pack of 10 @ Rs. 249</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+      <div class="col-md-4 product-card" data-price="120">
+          <div class="card text-center shadow-sm border-0 h-100"  style="background:#88b6eb;">
+            <img src="{% static 'main/images/office2.webp' %}" class="card-img-top p-3" alt="Stapler">
+            <div class="card-body">
+              <h4 class="card-title">Stapler</h4>
+              <div class="text-warning mb-2 fs-4">★★★★★</div>
+              <p class="mb-1 fs-5"><strong>Rs. 120</strong></p>
+              <p class="text-muted fs-5">Buy 3 or more @ Rs. 101.20</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+        <div class="col-md-4 product-card" data-price="80">
+          <div class="card text-center shadow-sm border-0 h-100"  style="background:#88b6eb;">
+            <img src="{% static 'main/images/school3.jpg' %}" class="card-img-top p-3" alt="Notebook">
+            <div class="card-body">
+              <h4 class="card-title">Pens</h4>
+              <div class="text-warning mb-2 fs-4">★★★★☆</div>
+              <p class="mb-1 fs-5"><strong>Rs. 80</strong></p>
+              <p class="text-muted fs-5">Buy 5+ @ Rs. 350</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        </div>
+        </div>
+        </section>
+
+
+<div class="container my-5">
+  <!-- Heading -->
+  <div class="text-center mb-5">
+    <h2>
+      Tranding
+    </h2>
+  </div>
+
+  <!-- Image row -->
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/pencil3.jpg' %}"class="card-img-top rounded-4" alt="Stationery">
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/pencil6.avif' %}" class="card-img-top rounded-4" alt="Notebook">
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/school3.jpg' %}" class="card-img-top rounded-4" alt="Planner">
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/school3.jpg' %}" class="card-img-top rounded-4" alt="Planner">
+      </div>
+    </div>
+
+     <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/pencil3.jpg' %}"class="card-img-top rounded-4" alt="Stationery">
+      </div>
+    </div>
+
+     <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/pencil6.avif' %}" class="card-img-top rounded-4" alt="Notebook">
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="testimonial-section my-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-8">
+                    <div class="text-center mb-5">
+                        <h2 class="section-title">Customer Testimonial</h2>
+                        <p class="section-subtitle">
+                            Bulk Stationery. Better Prices.<br>
+                            Smarter Supply.
+                        </p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="text-center">
+                            <img src="{% static 'main/images/priya.jpg' %}"
+                                 alt="Priya M" 
+                                 class="testimonial-avatar">
+                            
+                            <blockquote class="testimonial-quote">
+                                "Working with SupplyHive has been a game-changer for my store. The quality of the stationery is consistently high, prices are competitive, and orders always arrive on time—making it easy to keep my shelves stocked and customers happy."
+                            </blockquote>
+                            
+                            <div class="testimonial-author">
+                                <h4 class="testimonial-name">Priya M</h4>
+                                <p class="testimonial-title">Retail Shop Owner</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section>
+<div class="col-md-12  my-5">
+   <h2 class="text-center">Back To School</h2>
+      <div class="row g-4 my-5" id="product-list">
+        
+        <!-- Product Card -->
+        <div class="col-md-4 product-card" data-price="400">
+          <div class="card text-center shadow-sm border-0 h-100"  style="background:#88b6eb;">
+            <img src="{% static 'main/images/school1.jpg' %}" class="card-img-top p-3" alt="Calculator">
+            <div class="card-body">
+              <h4 class="card-title">Bag</h4>
+              <div class="text-warning mb-2 fs-4">★★★★★</div>
+              <p class="mb-1 fs-5"><strong>Rs. 400</strong></p>
+              <p class="text-muted fs-5">Buy a pack of 10 @ Rs. 249</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+        <div class="col-md-4 product-card" data-price="80">
+          <div class="card text-center shadow-sm border-0 h-100"  style="background:#88b6eb;">
+            <img src="{% static 'main/images/school2.jpg' %}" class="card-img-top p-3" alt="Stapler">
+            <div class="card-body">
+              <h4 class="card-title">Pens</h4>
+              <div class="text-warning mb-2 fs-4">★★★★★</div>
+              <p class="mb-1 fs-5"><strong>Rs. 80</strong></p>
+              <p class="text-muted fs-5">Buy 3 or more @ Rs. 75.20</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+        <div class="col-md-4 product-card" data-price="80">
+          <div class="card text-center shadow-sm border-0 h-100"  style="background:#88b6eb;">
+            <img src="{% static 'main/images/school3.jpg' %}" class="card-img-top p-3" alt="Notebook">
+            <div class="card-body">
+              <h4 class="card-title">Pens</h4>
+              <div class="text-warning mb-2 fs-4">★★★★☆</div>
+              <p class="mb-1 fs-5"><strong>Rs. 80</strong></p>
+              <p class="text-muted fs-5">Buy 5+ @ Rs. 350</p>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        </div>
+        </div>
+        </section>
+
+
+<section class="team-section">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title">The Team</h2>
+                    <p class="section-description">
+                        Our team is a dedicated group of professionals passionate about delivering quality stationery in bulk with efficiency and care. With expertise in sourcing, logistics, and customer service, we ensure every order meets the highest standards.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Team Members -->
+            <div class="row g-4">
+                <!-- Team Member 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <img src="{% static 'main/images/man1.webp' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm">
+                        <div class="team-content">
+                            <h3 class="team-name">Seth Rollins</h3>
+                            <p class="team-role">Shop Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <img src="{% static 'main/images/man2.jpg' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm">
+                        <div class="team-content">
+                            <h3 class="team-name">Seth Rollins</h3>
+                            <p class="team-role">Manager</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                       <img src="{% static 'main/images/man3.jpg' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm">
+                        <div class="team-content">
+                            <h3 class="team-name">Seth Rollins</h3>
+                            <p class="team-role">Shop Keeper</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+  // Load cart from localStorage
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function updateCartIcon() {
+    document.getElementById("cart-count").innerText = cart.length;
+  }
+
+  updateCartIcon(); // on page load
+
+  // Add to cart functionality
+  document.querySelectorAll(".add-to-cart").forEach(btn => {
+    btn.addEventListener("click", function() {
+      const card = this.closest(".card");
+      let product = {
+        name: card.querySelector(".card-title").innerText,
+        price: parseFloat(card.querySelector("strong").innerText.replace("Rs. ", "")),
+        image: card.querySelector("img").src,
+        quantity: 1
+      };
+
+      // Check if product already in cart
+      let existing = cart.find(p => p.name === product.name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push(product);
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartIcon();
+      alert(product.name + " added to cart!");
+    });
+  });
+
+  // Ensure the cart count badge shows correct number on page load
+document.addEventListener("DOMContentLoaded", function() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartBadge = document.getElementById("cart-count");
+  if (cartBadge) {
+    cartBadge.innerText = cart.length;
+  }
+});
+
+</script>
+
+   
+
+{% endblock %}
+

@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+ .bannerimg {
+      width: 100%;       /* Fill container width */
+      max-width: 1200px; /* Optional: limit max width */
+      height: auto;      /* Keep aspect ratio */
+      display: block;
+      margin: 0 auto;    /* Center if max-width is used */
+  }
+
+  .team-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .team-content {
+            padding: 2rem;
+            text-align: center;
+            background: white;
+        }
+        
+        .team-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-role {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            font-size: 1.2rem;
+            color: #5a6c7d;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+        }
+        
+        .team-section {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+        
+        /* Professional avatar placeholders */
+        .team-image.placeholder-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+        
+        .team-image.placeholder-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+        
+        .team-image.placeholder-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+</style>
+
+<div class="container-fluid"><img src="{% static 'main/images/banner.webp' %}" alt=""  class="bannerimg">
+<h1 class="my-5 text-center">"Smart Supplies For Bright Future"</h1></div>
+
+<div class="container my-5">
+  <!-- Heading -->
+  <div class="text-center mb-5">
+    <h5 class="fs-4">
+      We provide quality stationery and school supplies to support learning, creativity, and organization. 
+      From classrooms to home desks, we’re here to help students and educators stay prepared and inspired.
+    </h5>
+  </div>
+
+  <!-- Image row -->
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/pencil3.jpg' %}"class="card-img-top rounded-4" alt="Stationery">
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/pencil6.avif' %}" class="card-img-top rounded-4" alt="Notebook">
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <img src="{% static 'main/images/school3.jpg' %}" class="card-img-top rounded-4" alt="Planner">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <!-- Heading -->
+  <div class="text-center mb-4">
+    <h3 class="fw-bold">PEN & PENCIL</h3>
+    <h4 class="fs-5">
+      At Supplyhive, we believe a great pen is more than just a writing tool—it’s an expression of thought, precision, and personality.  
+      From smooth everyday ballpoints to elegant signature pens, we offer reliable writing instruments designed for comfort and performance.
+    </h4>
+  </div>
+
+  <!-- Image row -->
+  <div class="row g-1 justify-content-center">
+    <div class="col-md-6 col-12 text-center">
+      <img src="{% static 'main/images/aboutpen1.png' %}" alt="Pens" class="img-fluid rounded-3 shadow-sm">
+    </div>
+    <div class="col-md-6 col-12 text-center">
+      <img src="{% static 'main/images/aboutpen2.png' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm">
+    </div>
+  </div>
+</div>
+
+
+<div class="container my-5">
+  <!-- Heading -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Bags</h2>
+  
+  </div>
+
+  <!-- Image row -->
+  <div class="row g-1 justify-content-center">
+    <div class="col-md-6 col-12 text-center">
+      <img src="{% static 'main/images/aboutbag1.jpg' %}" alt="Pens" class="img-fluid rounded-3 shadow-sm h-100">
+    </div>
+    <div class="col-md-6 col-12 text-center">
+      <img src="{% static 'main/images/aboutbag2.avif' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm h-100">
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <!-- Heading -->
+  <div class="text-center mb-4">
+    <h3 class="fw-bold">ALL STATIONERY
+</h3>
+    <h4 class="fs-5">
+
+We offer a wide range of stationery essentials, from notebooks, folders, and sticky notes to markers, staplers, and
+rulers. Each item is chosen for quality, functionality, and style-perfect for school, office, or creative use.
+    </h4>
+  </div>
+
+  <!-- Image row -->
+  <div class="row g-1 justify-content-center">
+    <div class="col-md-6 col-12 text-center">
+      <img src="{% static 'main/images/paper2.jpg' %}" alt="Pens" class="img-fluid rounded-3 shadow-sm">
+    </div>
+    <div class="col-md-6 col-12 text-center">
+      <img src="{% static 'main/images/office2.jpg' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm">
+    </div>
+  </div>
+</div>
+
+<section class="team-section">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title">The Team</h2>
+                    <p class="section-description">
+                        Our team is a dedicated group of professionals passionate about delivering quality stationery in bulk with efficiency and care. With expertise in sourcing, logistics, and customer service, we ensure every order meets the highest standards.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Team Members -->
+            <div class="row g-4">
+                <!-- Team Member 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <img src="{% static 'main/images/man1.webp' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm">
+                        <div class="team-content">
+                            <h3 class="team-name">Seth Rollins</h3>
+                            <p class="team-role">Shop Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <img src="{% static 'main/images/man2.jpg' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm">
+                        <div class="team-content">
+                            <h3 class="team-name">Seth Rollins</h3>
+                            <p class="team-role">Manager</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                       <img src="{% static 'main/images/man3.jpg' %}" alt="Pencils" class="img-fluid rounded-3 shadow-sm">
+                        <div class="team-content">
+                            <h3 class="team-name">Seth Rollins</h3>
+                            <p class="team-role">Shop Keeper</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4">My Cart</h2>
+  <div id="cart-items"></div>
+
+  <div class="mt-4 d-flex justify-content-end flex-column align-items-end">
+    <div class="mb-2"><strong>Subtotal:</strong> Rs.<span id="subtotal">0</span></div>
+    <div class="mb-2"><strong>Total:</strong> Rs.<span id="total">0</span></div>
+    <button class="btn btn-primary" id="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Render the cart items
+  function renderCart() {
+    const container = document.getElementById("cart-items");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    let subtotal = 0;
+
+    cart.forEach((p, i) => {
+      let totalPrice = p.price * p.quantity;
+      subtotal += totalPrice;
+
+      container.innerHTML += `
+        <div class="card mb-3 p-3">
+          <div class="row align-items-center">
+            <div class="col-md-2">
+              <img src="${p.image}" class="img-fluid" alt="${p.name}">
+            </div>
+            <div class="col-md-4">
+              <h5>${p.name}</h5>
+              <p>Rs.${p.price.toFixed(2)}</p>
+            </div>
+            <div class="col-md-2 d-flex align-items-center">
+              <button class="btn btn-sm btn-outline-secondary minus me-2" data-index="${i}">-</button>
+              <span class="mx-1 quantity">${p.quantity}</span>
+              <button class="btn btn-sm btn-outline-secondary plus ms-2" data-index="${i}">+</button>
+            </div>
+            <div class="col-md-2">
+              Rs.<span class="total-price">${totalPrice.toFixed(2)}</span>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-sm btn-danger remove" data-index="${i}">Remove</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    // Update totals
+    const subtotalEl = document.getElementById("subtotal");
+    const totalEl = document.getElementById("total");
+    if(subtotalEl) subtotalEl.innerText = subtotal.toFixed(2);
+    if(totalEl) totalEl.innerText = subtotal.toFixed(2);
+
+    // Update cart icon badge
+    const cartBadge = document.getElementById("cart-count");
+    if(cartBadge) cartBadge.innerText = cart.length;
+
+    attachCartEvents(); // attach plus/minus/remove events
+  }
+
+  // Attach events for plus, minus, remove buttons
+  function attachCartEvents() {
+    document.querySelectorAll(".plus").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = btn.dataset.index;
+        cart[i].quantity += 1;
+        saveAndRender();
+      });
+    });
+
+    document.querySelectorAll(".minus").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = btn.dataset.index;
+        if (cart[i].quantity > 1) {
+          cart[i].quantity -= 1;
+        }
+        saveAndRender();
+      });
+    });
+
+    document.querySelectorAll(".remove").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = btn.dataset.index;
+        cart.splice(i, 1);
+        saveAndRender();
+      });
+    });
+  }
+
+  // Save cart to localStorage and re-render
+  function saveAndRender() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  // Initial render
+  renderCart();
+
+  // Proceed to Checkout functionality
+  const checkoutBtn = document.getElementById("checkout-btn");
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener("click", () => {
+      if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+      }
+
+      // Clear cart
+      cart = [];
+      localStorage.removeItem("cart");
+      renderCart();
+
+      alert("Payment successful! Thank you for your purchase.");
+      // Optionally redirect to home page
+      // window.location.href = "index.html";
+    });
+
+    function updateCartCount() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById("cart-count").innerText = totalCount;
+}
+  }
+</script>
+<script>
+    document.getElementById("checkout-btn").addEventListener("click", function() {
+  alert("✅ Payment Successful! Thank you for your purchase.");
+  localStorage.removeItem("cart");  // clear cart after checkout
+  updateCartCount(); // reset count to 0
+});
+
+</script>
+
+
+{% endblock %}
